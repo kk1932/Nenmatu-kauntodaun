@@ -47,7 +47,7 @@ html,body{height:100%;overflow:hidden}
 <body>
 <canvas id="field" aria-label="お祭り会場"></canvas>
 <canvas id="fx"></canvas>
-<div id="hud"><div class="rainbow"></div><div id="mini" role="timer"></div><div id="net">オンラインに接続中</div><div>虹の玉 <span id="got">0</span>個　左下のスティックで移動　空か自分を長押しで花火</div></div>
+<div id="hud"><div class="rainbow"></div><div id="flags" aria-hidden="true"></div><div id="mini" role="timer"></div><div id="net">オンラインに接続中</div><div>虹の玉 <span id="got">0</span>個　左下のスティックで移動　空か自分を長押しで花火</div></div>
 <div id="reacts"></div>
 <div id="joy" aria-label="移動スティック"><div id="knob"></div></div>
 <nav id="menu"><span id="sound">音を出す</span><span id="music">お囃子を流す</span><span id="test">10秒テスト</span><span id="full">全画面</span></nav>
@@ -70,7 +70,7 @@ html,body{height:100%;overflow:hidden}
 const $=id=>document.getElementById(id), R=Math.random;
 const t0=new Date(), year=t0.getMonth()===0&&t0.getDate()<=3?t0.getFullYear():t0.getFullYear()+1;
 let target=+new Date(year,0,1), audio=null, last=-1,title='';
-// 旗の表示領域はこのレイアウトでは使わない
+for(let i=0;i<30;i++){const f=document.createElement('i');f.style.background=`hsl(${i*36},95%,58%)`;f.style.animationDelay=-i/8+'s';$('flags').append(f)}
 
 function tone(f,len,vol=.2,type='sine'){
   if(!audio)return;
