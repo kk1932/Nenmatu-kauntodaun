@@ -20,16 +20,9 @@ h1{font-size:clamp(38px,8vw,85px);margin:0;font-weight:900;letter-spacing:4px;ba
 .unit p{margin:7px 0 0;color:#91aaff;font-size:12px;letter-spacing:3px}
 .date{margin-top:35px;color:#7786ae;font-size:13px;letter-spacing:3px}
 #message{display:none;font-size:clamp(30px,7vw,65px);font-weight:900;color:#fff;text-shadow:0 0 30px #9cbaff}
-.game-link{display:inline-block;margin-top:22px;padding:10px 22px;border:1px solid #718aff70;border-radius:999px;color:#b9caff;text-decoration:none;font-size:11px;letter-spacing:3px;background:#111a35aa;transition:.2s}
 .game-link:hover{background:#263765;color:white;box-shadow:0 0 22px #829bff55}
 footer{position:fixed;bottom:18px;left:0;width:100%;text-align:center;color:#536080;font-size:10px;letter-spacing:2px;z-index:2}
-#gameView{display:none;position:fixed;inset:0;z-index:10;background:#050714}
-#gameView.active{display:flex;flex-direction:column}
-.gamebar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#0b1025;border-bottom:1px solid #718aff55;color:#b9caff;font-size:12px;letter-spacing:2px}
-.gamebar button{background:#182344;border:1px solid #718aff70;color:white;border-radius:20px;padding:8px 16px;font:inherit;cursor:pointer}
 #gameFrame{width:100%;height:calc(100% - 48px);border:0;background:#000}
-.game-link{cursor:pointer}
-@media(max-width:520px){.gamebar{height:44px;flex-basis:44px}#gameFrame{height:calc(100% - 44px)}}
 @media(max-width:520px){.countdown{grid-template-columns:repeat(2,1fr);gap:10px}.unit{padding:18px 5px}.subtitle{margin-bottom:30px}main{padding:20px 10px}}
 </style>
 </head>
@@ -49,15 +42,11 @@ footer{position:fixed;bottom:18px;left:0;width:100%;text-align:center;color:#536
  </div>
  <div id="message">HAPPY NEW YEAR! ✨</div>
  <div class="date" id="date">2027.01.01 / 00:00:00 JST</div>
- <button class="game-link" id="openGame">PLAY KOUJOU</button>
 </main>
-<section id="gameView" aria-label="Koujou game"><div class="gamebar"><span>KOUJOU / FACTORY</span><button id="closeGame" type="button">COUNTDOWNへ戻る</button></div><iframe id="gameFrame" title="Koujou Factory Game" src="./flow.html" allow="fullscreen"></iframe></section>
 <footer>ONE YEAR ENDS. ANOTHER BEGINS.</footer>
 <script>
 const target=new Date("2027-01-01T00:00:00+09:00").getTime();
-const gameView=document.getElementById("gameView");
-document.getElementById("openGame").addEventListener("click",()=>{gameView.classList.add("active");document.body.style.overflow="hidden"});
-document.getElementById("closeGame").addEventListener("click",()=>{gameView.classList.remove("active");document.body.style.overflow="";});
+
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 let finished=false;
