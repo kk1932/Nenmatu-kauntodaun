@@ -1,97 +1,68 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 NEW YEAR COUNTDOWN</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>2027 NEW YEAR FESTIVAL</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#050714;color:white;font-family:system-ui,sans-serif;overflow-x:hidden;overflow-y:auto;display:flex;align-items:center;justify-content:center}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#stars{z-index:0}#fireworks{z-index:3}
-.bg{position:fixed;width:700px;height:700px;background:radial-gradient(circle,#253a8060,transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
-main{position:relative;z-index:2;width:min(900px,94%);text-align:center;padding:35px 15px}
-.label{letter-spacing:7px;color:#91aaff;font-size:12px;margin-bottom:22px}
-h1{font-size:clamp(38px,8vw,85px);margin:0;font-weight:900;letter-spacing:4px;background:linear-gradient(100deg,#fff,#9cbaff,#d8aaff);background-clip:text;color:transparent;text-shadow:0 0 35px #829bff35}
-.subtitle{color:#aab5d6;letter-spacing:5px;font-size:13px;margin:12px 0 45px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:750px;margin:auto}
-.unit{background:linear-gradient(145deg,#182344c9,#0c1128d9);border:1px solid #718aff45;border-radius:18px;padding:25px 5px;box-shadow:0 0 30px #5269ff12;backdrop-filter:blur(12px)}
-.number{font-size:clamp(35px,7vw,70px);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 22px #91aaff75}
-.unit p{margin:7px 0 0;color:#91aaff;font-size:12px;letter-spacing:3px}
-.date{margin-top:35px;color:#7786ae;font-size:13px;letter-spacing:3px}
-#message{display:none;font-size:clamp(30px,7vw,65px);font-weight:900;color:#fff;text-shadow:0 0 30px #9cbaff}
-.game-link:hover{background:#263765;color:white;box-shadow:0 0 22px #829bff55}
-footer{position:fixed;bottom:18px;left:0;width:100%;text-align:center;color:#536080;font-size:10px;letter-spacing:2px;z-index:2}
-@media(max-width:520px){.countdown{grid-template-columns:repeat(2,1fr);gap:10px}.unit{padding:18px 5px}.subtitle{margin-bottom:30px}main{padding:20px 10px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b27;color:#fff;font-family:system-ui,sans-serif;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}#world{z-index:0}#fx{z-index:1;pointer-events:none}
+#hud{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));padding:9px 14px;background:#10182ddd;border:2px solid #d7b66b;border-radius:8px;text-align:center;box-shadow:0 3px 0 #60472e}
+#hud small{display:block;color:#f5d88c;font-size:10px;letter-spacing:3px}#clock{font-size:clamp(18px,4vw,29px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px}#date{font-size:10px;color:#d9d5c4}
+#tip{position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 150px);padding:7px 12px;background:#111a23dd;border:1px solid #e6c778;border-radius:6px;font-size:12px;text-align:center;pointer-events:none}
+#talk{position:absolute;z-index:3;left:50%;bottom:65px;transform:translateX(-50%);padding:10px 14px;max-width:85%;background:#fff4d7;color:#352719;border:3px solid #754b36;border-radius:5px;font-size:13px;display:none;text-align:center}
+#controls{position:absolute;z-index:4;left:14px;bottom:18px;width:126px;height:126px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
+.ctrl{border:2px solid #f4d58a;background:#25394cdd;color:#fff;border-radius:8px;font-size:20px;font-weight:900;touch-action:none;user-select:none;box-shadow:0 3px 0 #101923}
+.ctrl:active{background:#8b633c;transform:translateY(2px);box-shadow:0 1px 0 #101923}#up{grid-area:1/2}#left{grid-area:2/1}#right{grid-area:2/3}#down{grid-area:3/2}
+#action{position:absolute;z-index:4;right:18px;bottom:32px;width:76px;height:76px;border-radius:50%;border:3px solid #f4d58a;background:#9a5937eF;color:white;font-weight:900;font-size:13px;box-shadow:0 4px 0 #4b2c22;touch-action:none}
+#legend{position:absolute;z-index:3;right:12px;top:12px;padding:7px 10px;background:#10182dcc;border:1px solid #8294a1;border-radius:6px;font-size:10px;color:#e7e4d8;text-align:right}
+@media(min-width:800px){#controls{opacity:.7}#action{opacity:.8}#tip{bottom:15px}}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<canvas id="fireworks"></canvas>
-<div class="bg"></div>
-<main>
- <div class="label">SPECIAL EVENT / JAPAN</div>
- <h1>NEW YEAR</h1>
- <div class="subtitle">2026 → 2027</div>
- <div class="countdown" id="countdown">
-  <div class="unit"><div class="number" id="days">00</div><p>DAYS</p></div>
-  <div class="unit"><div class="number" id="hours">00</div><p>HOURS</p></div>
-  <div class="unit"><div class="number" id="minutes">00</div><p>MINUTES</p></div>
-  <div class="unit"><div class="number" id="seconds">00</div><p>SECONDS</p></div>
- </div>
- <div id="message">HAPPY NEW YEAR! ✨</div>
- <div class="date" id="date">2027.01.01 / 00:00:00 JST</div>
-</main>
-<footer>ONE YEAR ENDS. ANOTHER BEGINS.</footer>
+<canvas id="world"></canvas><canvas id="fx"></canvas>
+<div id="hud"><small>2026 → 2027 · NEW YEAR FESTIVAL</small><div id="clock">あと 00日 00:00:00</div><div id="date">2027.01.01 00:00 JST まで</div></div>
+<div id="legend">WASD / 矢印キー<br>スマホ：方向ボタン<br>近くで E / 調べる</div>
+<div id="talk"></div><div id="tip">神社とお寺のお祭り会場を歩いてみよう！</div>
+<div id="controls"><button class="ctrl" id="up">▲</button><button class="ctrl" id="left">◀</button><button class="ctrl" id="right">▶</button><button class="ctrl" id="down">▼</button></div>
+<button id="action">調べる</button>
 <script>
-const target=new Date("2027-01-01T00:00:00+09:00").getTime();
-
-const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,"0");
-let finished=false;
-function update(){
- let diff=target-Date.now();
- if(diff<=0){
-  $("countdown").style.display="none";
-  $("message").style.display="block";
-  $("date").textContent="2027.01.01 / HAPPY NEW YEAR";
-  if(!finished){finished=true;for(let i=0;i<12;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.65),i*250);setTimeout(scheduleFireworks,3000)}
-  return;
- }
- let d=Math.floor(diff/86400000);diff%=86400000;
- let h=Math.floor(diff/3600000);diff%=3600000;
- let m=Math.floor(diff/60000);let s=Math.floor(diff/1000)%60;
- $("days").textContent=pad(d);
- $("hours").textContent=pad(h);
- $("minutes").textContent=pad(m);
- $("seconds").textContent=pad(s);
+const target=new Date("2027-01-01T00:00:00+09:00").getTime(),$=id=>document.getElementById(id);
+function updateClock(){let d=target-Date.now();if(d<=0){$("clock").textContent="HAPPY NEW YEAR!";$("date").textContent="2027.01.01 · あけましておめでとう！";return}let days=Math.floor(d/86400000);d%=86400000;let h=Math.floor(d/3600000);d%=3600000;let m=Math.floor(d/60000);let s=Math.floor(d/1000)%60;$("clock").textContent="あと "+String(days).padStart(2,"0")+"日 "+[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
+setInterval(updateClock,250);updateClock();
+const canvas=$("world"),c=canvas.getContext("2d"),fx=$("fx"),f=fx.getContext("2d");let W=320,H=180,scale=1;
+function resize(){scale=Math.max(1,Math.floor(Math.min(innerWidth/320,innerHeight/180)));W=Math.ceil(innerWidth/scale);H=Math.ceil(innerHeight/scale);canvas.width=fx.width=W;canvas.height=fx.height=H;c.imageSmoothingEnabled=false;f.imageSmoothingEnabled=false}
+addEventListener("resize",resize);resize();
+const TILE=16,MW=80,MH=60,player={x:640,y:650,dir:"down",step:0},keys={},touch={};let camera={x:0,y:0},messageTimer=0,fireworks=[];
+const blocks=[{x:150,y:110,w:190,h:130},{x:910,y:95,w:220,h:150},{x:445,y:190,w:80,h:60},{x:750,y:195,w:80,h:60},{x:420,y:570,w:70,h:45},{x:520,y:570,w:70,h:45},{x:800,y:570,w:70,h:45},{x:900,y:570,w:70,h:45},{x:250,y:430,w:70,h:45},{x:350,y:430,w:70,h:45},{x:1000,y:430,w:70,h:45}];
+const landmarks=[{x:245,y:265,name:"神社",msg:"朱色の鳥居の向こうに、きらびやかな社殿。初詣の参拝客でにぎわっている。"},{"x":1015,y:260,name:"お寺",msg:"静かな境内に大きな本堂。新年を迎える準備が進んでいる。"},{"x":1110,y:420,name:"除夜の鐘",msg:"大きな鐘楼。年越しには鐘の音が境内に響き渡る。"},{"x":640,y:450,name:"お祭り広場",msg:"提灯が並ぶ広場。ここでみんなとカウントダウン！"},{"x":450,y:635,name:"たこ焼き屋台",msg:"あつあつのたこ焼き！ソースのいい香りがする。"},{"x":550,y:635,name:"焼きそば屋台",msg:"鉄板で焼きそばを作っている。お祭りの定番！"},{"x":830,y:635,name:"甘酒屋台",msg:"あたたかい甘酒。寒い夜にぴったり。"},{"x":930,y:635,name:"お面屋台",msg:"狐やおかめのお面がずらりと並んでいる。"}];
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function worldRect(x,y,w,h,col){rect(x-camera.x,y-camera.y,w,h,col)}
+function drawGround(){rect(0,0,W,H,"#183c35");let sx=Math.floor(camera.x/16),sy=Math.floor(camera.y/16);for(let y=sy;y<sy+Math.ceil(H/16)+2;y++)for(let x=sx;x<sx+Math.ceil(W/16)+2;x++){let px=x*16-camera.x,py=y*16-camera.y;rect(px,py,16,16,((x*17+y*31)%7===0)?"#20483b":"#1c4238");if((x*13+y*7)%9===0)rect(px+5,py+7,2,2,"#32604a")}
+worldRect(0,380,1280,100,"#80664a");worldRect(590,0,100,960,"#80664a");worldRect(0,395,1280,5,"#a68a64");worldRect(0,460,1280,4,"#594a3c");worldRect(635,0,4,960,"#a68a64");
+for(let x=0;x<1280;x+=32){worldRect(x,420,16,2,"#a68a64")}for(let y=0;y<960;y+=32){worldRect(635,y,2,16,"#a68a64")}
 }
-setInterval(update,1000);update();
-
-// 星空
-const sc=$("stars"),ctx=sc.getContext("2d");
-let stars=[];
-function resize(){sc.width=innerWidth;sc.height=innerHeight;fw.width=innerWidth;fw.height=innerHeight;stars=Array.from({length:Math.min(180,Math.floor(innerWidth*innerHeight/5000))},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.5+.3,a:Math.random(),v:Math.random()*.015+.003}))}
-function starLoop(){
- ctx.clearRect(0,0,sc.width,sc.height);
- stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.globalAlpha=.3+.7*Math.abs(Math.sin(s.a));ctx.fillStyle="#dce6ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});
- ctx.globalAlpha=1;requestAnimationFrame(starLoop);
+function tree(x,y){worldRect(x+4,y+11,6,10,"#62452f");worldRect(x,y+4,14,13,"#14533d");worldRect(x+3,y,9,12,"#23734b");worldRect(x+5,y+3,3,3,"#3d9560")}
+function lantern(x,y){worldRect(x+5,y,3,5,"#e7c77b");worldRect(x+2,y+5,9,12,"#e64f36");worldRect(x+4,y+7,5,7,"#ffce72");worldRect(x+5,y+17,3,5,"#513a2d")}
+function building(x,y,w,h,kind){worldRect(x+5,y+h-4,w,h?5:5,"#352b29");worldRect(x,y+8,w,h-8,kind==="temple"?"#8c3934":"#a34a38");worldRect(x-6,y+5,w+12,7,"#302b31");worldRect(x+5,y,w-10,6,"#4d3536");worldRect(x+10,y+15,w-20,5,"#e2c28a");for(let xx=x+14;xx<x+w-10;xx+=24){worldRect(xx,y+20,3,h-25,"#5b332e")}worldRect(x+w/2-10,y+17,20,h-20,"#4a2927");worldRect(x+w/2-7,y+20,14,h-23,"#d8a85f");}
+function stall(x,y,type){worldRect(x,y+10,64,28,"#64432f");worldRect(x-3,y+2,70,10,type);worldRect(x+5,y+13,54,4,"#eacb85");worldRect(x+8,y+20,5,15,"#d4b17b");worldRect(x+51,y+20,5,15,"#d4b17b");worldRect(x+24,y+14,16,5,"#fff0c5")}
+function drawFestival(){building(150,110,190,130,"shrine");worldRect(205,240,80,15,"#bd332d");worldRect(213,255,64,7,"#e4b66c");worldRect(230,225,30,40,"#47312a");worldRect(208,205,75,6,"#d9b16f");worldRect(216,190,60,6,"#d9b16f");worldRect(225,175,42,7,"#b83730");worldRect(237,160,18,30,"#a52f2e");worldRect(215,155,60,7,"#b93a32");worldRect(220,148,50,5,"#e3bb73");
+building(910,95,220,150,"temple");worldRect(950,245,140,12,"#c9a76f");worldRect(970,250,100,6,"#593b30");worldRect(1080,130,55,55,"#684832");worldRect(1087,120,40,10,"#b08a4e");worldRect(1095,110,24,10,"#d0ad65");worldRect(1105,100,4,12,"#e4c47a");
+for(let x=70;x<1220;x+=100){if(x>370&&x<900)continue;tree(x,300);tree(x+35,325)}
+for(let x=410;x<950;x+=100)lantern(x,345);for(let y=270;y<370;y+=55){lantern(570,y);lantern(700,y)}
+stall(420,570,"#c34a35");stall(520,570,"#d4a23d");stall(800,570,"#a94e38");stall(900,570,"#446e9c");stall(250,430,"#bd4936");stall(350,430,"#d3a044");stall(1000,430,"#476e9c");
+worldRect(610,430,60,40,"#a48a62");worldRect(620,438,40,24,"#d6bd8a");worldRect(628,443,24,14,"#5b4535");
 }
-const fw=$("fireworks"),fctx=fw.getContext("2d");let particles=[];
-function burst(x,y){
- const hue=Math.random()*360;
- for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,sp=Math.random()*5+1;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,hue})}
-}
-function fireLoop(){
- fctx.clearRect(0,0,fw.width,fw.height);
- particles=particles.filter(p=>p.life>0);
- particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life-=.012;fctx.globalAlpha=p.life;fctx.fillStyle=`hsl(${p.hue},100%,70%)`;fctx.beginPath();fctx.arc(p.x,p.y,2.5,0,Math.PI*2);fctx.fill()});
- fctx.globalAlpha=1;requestAnimationFrame(fireLoop);
-}
-let fwTimer;
-function scheduleFireworks(){burst(Math.random()*fw.width,Math.random()*fw.height*.6);fwTimer=setTimeout(scheduleFireworks,1800)}
-addEventListener("resize",resize);resize();starLoop();fireLoop();
-if(Date.now()>=target)scheduleFireworks();
+function drawNPC(x,y,i){let bob=Math.sin(Date.now()/280+i)*1;worldRect(x-4,y-9+bob,8,8,["#e9b28a","#d7c4a1","#e8c1a0"][i%3]);worldRect(x-5,y-1+bob,10,8,["#c34b46","#3e7194","#d6a33f"][i%3]);worldRect(x-4,y+7+bob,3,4,"#302c39");worldRect(x+2,y+7+bob,3,4,"#302c39")}
+const npcs=Array.from({length:18},(_,i)=>({x:360+Math.random()*570,y:300+Math.random()*340,phase:Math.random()*6,base:360+Math.random()*570}));
+function drawPlayer(){let x=player.x-camera.x,y=player.y-camera.y;let bob=Math.floor(Math.sin(player.step)*1.5);rect(x-5,y-3+bob,10,7,"#20202a");rect(x-4,y-9+bob,8,7,"#f0c49b");rect(x-4,y-10+bob,8,3,"#272334");rect(x-6,y-2+bob,12,8,"#e7e8f0");rect(x-5,y+5+bob,4,5,"#34465f");rect(x+1,y+5+bob,4,5,"#34465f");if(player.dir==="up")rect(x-3,y-9+bob,6,2,"#292334");else{rect(x-3,y-7+bob,2,2,"#292334");rect(x+2,y-7+bob,2,2,"#292334")}}
+function collides(x,y){let r={x:x-5,y:y-5,w:10,h:10};return blocks.some(b=>r.x<b.x+b.w&&r.x+r.w>b.x&&r.y<b.y+b.h&&r.y+r.h>b.y)||x<10||y<10||x>1270||y>950}
+function interact(){let near=landmarks.map(l=>({...l,d:Math.hypot(l.x-player.x,l.y-player.y)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<65){$("talk").textContent=near.name+"： "+near.msg;$("talk").style.display="block";messageTimer=240}else{$("talk").textContent="近くに調べられる場所がない。";$("talk").style.display="block";messageTimer=100}}
+function draw(){let dx=(keys.ArrowLeft||keys.a||touch.left?-1:0)+(keys.ArrowRight||keys.d||touch.right?1:0),dy=(keys.ArrowUp||keys.w||touch.up?-1:0)+(keys.ArrowDown||keys.s||touch.down?1:0);if(dx||dy){let len=Math.hypot(dx,dy);dx/=len;dy/=len;let nx=player.x+dx*2.2,ny=player.y+dy*2.2;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.step+=.22}
+camera.x=Math.max(0,Math.min(1280-W,player.x-W/2));camera.y=Math.max(0,Math.min(960-H,player.y-H/2));c.clearRect(0,0,W,H);drawGround();drawFestival();npcs.forEach((n,i)=>{let x=n.x+Math.sin(Date.now()/1800+n.phase)*18;drawNPC(x,n.y,i)});drawPlayer();if(messageTimer>0){messageTimer--;if(!messageTimer)$("talk").style.display="none"}requestAnimationFrame(draw)}
+addEventListener("keydown",e=>{let k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();keys[e.key]=true;keys[k]=true;if(k==="e"||k===" "){interact()}});addEventListener("keyup",e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false});
+["up","down","left","right"].forEach(dir=>{let b=$(dir);b.addEventListener("pointerdown",e=>{e.preventDefault();touch[dir]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>touch[dir]=false))});$("action").addEventListener("pointerdown",e=>{e.preventDefault();interact()});
+function burst(){for(let i=0;i<55;i++){let a=Math.random()*Math.PI*2,s=Math.random()*2.4+0.5;fireworks.push({x:Math.random()*W,y:Math.random()*H*.55,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,h:Math.random()*360})}}
+function fxLoop(){f.clearRect(0,0,W,H);if(Date.now()>=target&&Math.random()<.025)burst();fireworks=fireworks.filter(p=>p.life>0);fireworks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.018;f.globalAlpha=p.life;f.fillStyle="hsl("+p.h+",90%,70%)";f.fillRect(p.x|0,p.y|0,2,2)});f.globalAlpha=1;requestAnimationFrame(fxLoop)}
+draw();fxLoop();
 </script>
-</body>
-</html>
+</body></html>
