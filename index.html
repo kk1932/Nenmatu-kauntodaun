@@ -1,90 +1,285 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>2027 NEW YEAR FESTIVAL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年越しカウントダウン</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b27;color:#fff;font-family:system-ui,sans-serif;touch-action:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}#world{z-index:0}#fx{z-index:1;pointer-events:none}
-#hud{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));padding:9px 14px;background:#10182ddd;border:2px solid #d7b66b;border-radius:8px;text-align:center;box-shadow:0 3px 0 #60472e}
-#hud small{display:block;color:#f5d88c;font-size:10px;letter-spacing:3px}#clock{font-size:clamp(18px,4vw,29px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:2px}#date{font-size:10px;color:#d9d5c4}
-#tip{position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 150px);padding:7px 12px;background:#111a23dd;border:1px solid #e6c778;border-radius:6px;font-size:12px;text-align:center;pointer-events:none}
-#talk{position:absolute;z-index:3;left:50%;bottom:65px;transform:translateX(-50%);padding:10px 14px;max-width:85%;background:#fff4d7;color:#352719;border:3px solid #754b36;border-radius:5px;font-size:13px;display:none;text-align:center}
-#controls{position:absolute;z-index:4;left:14px;bottom:18px;width:126px;height:126px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
-.ctrl{border:2px solid #f4d58a;background:#25394cdd;color:#fff;border-radius:8px;font-size:20px;font-weight:900;touch-action:none;user-select:none;box-shadow:0 3px 0 #101923}
-.ctrl:active{background:#8b633c;transform:translateY(2px);box-shadow:0 1px 0 #101923}#up{grid-area:1/2}#left{grid-area:2/1}#right{grid-area:2/3}#down{grid-area:3/2}
-#action{position:absolute;z-index:4;right:18px;bottom:32px;width:76px;height:76px;border-radius:50%;border:3px solid #f4d58a;background:#9a5937eF;color:white;font-weight:900;font-size:13px;box-shadow:0 4px 0 #4b2c22;touch-action:none}
-#legend{position:absolute;z-index:3;right:12px;top:12px;padding:7px 10px;background:#10182dcc;border:1px solid #8294a1;border-radius:6px;font-size:10px;color:#e7e4d8;text-align:right}
-@media(min-width:800px){#controls{opacity:.7}#action{opacity:.8}#tip{bottom:15px}}
-#joy{position:absolute;z-index:4;left:18px;bottom:20px;width:128px;height:128px;border-radius:50%;background:#14283bbb;border:2px solid #e6c778;touch-action:none}#knob{position:absolute;width:52px;height:52px;left:36px;top:36px;border-radius:50%;background:#e8c477dd;border:3px solid #fff0bd;pointer-events:none}#stats{position:absolute;z-index:4;top:12px;left:12px;background:#10182de8;border:1px solid #d7b66b;border-radius:7px;padding:7px 9px;font-size:11px;line-height:1.7}#menu{position:absolute;z-index:4;top:12px;right:12px;display:flex;gap:5px;flex-wrap:wrap;max-width:150px;justify-content:flex-end}#menu button,#panel button{border:1px solid #e7c77b;border-radius:6px;background:#34485b;color:#fff;padding:7px 9px;font-weight:700;font-size:11px}#panel{display:none;position:absolute;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:75vh;overflow:auto;background:#111b2df5;border:3px solid #d7b66b;border-radius:10px;padding:16px;box-shadow:0 10px 40px #000b}#panel h2{margin:0 0 10px;color:#f5d88c;font-size:19px}#panel p{font-size:13px;line-height:1.7;color:#e6e0d1}#closePanel{float:right}#panel .item{padding:8px;border-bottom:1px solid #ffffff22;font-size:13px}#reactionList{display:grid;grid-template-columns:1fr 1fr;gap:9px}#reactionList button{padding:13px 8px;font-size:14px}#reactionList button b{display:block;font-size:20px;color:#f5d88c;margin-top:4px}#reactionStatus{font-size:11px;color:#c8d5df;text-align:center}#mapmini{position:absolute;z-index:3;right:10px;bottom:10px;width:112px;height:84px;border:2px solid #e6c778;border-radius:5px;background:#142b24dd}@media(max-width:600px){#stats{top:74px;font-size:10px}#menu{top:74px;max-width:140px}#joy{width:116px;height:116px;left:12px;bottom:15px}#knob{left:30px;top:30px}#action{right:14px;bottom:30px;width:76px;height:76px}#mapmini{width:88px;height:66px;bottom:145px}}</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#050316,#1b0b3b 60%,#3a0d3f) fixed;color:#fff;font-family:"Dela Gothic One",sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{max-width:720px;margin:auto;padding:0 12px 32px}
+.rainbow{height:8px;background:linear-gradient(90deg,#f33,#f93,#fe3,#3e6,#3cf,#66f,#d4f,#f33);background-size:300px;animation:flow 3s linear infinite}
+@keyframes flow{to{background-position:300px}}
+#flags{display:flex;overflow:hidden;justify-content:center}
+#flags i{flex:0 0 30px;height:34px;clip-path:polygon(0 0,100% 0,50% 100%);animation:hue 4s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+#sky{min-height:340px;display:flex;flex-direction:column;justify-content:center;touch-action:none;cursor:crosshair}
+h1{font-size:1.5rem;margin:8px;font-weight:400}
+#clock{width:100%;filter:drop-shadow(0 0 6px #3ef) drop-shadow(0 0 16px #a4f)}
+canvas.play{width:100%;display:block;touch-action:none;cursor:pointer}
+#arena{border:3px solid;border-image:linear-gradient(90deg,#f33,#fe3,#3e6,#3cf,#d4f) 1;background:#0005}
+#fuda{display:flex;justify-content:center;gap:16px;margin:8px}
+#fuda div{width:64px;height:130px;background:#f8f1dc;color:#a11;border:4px solid #c22;writing-mode:vertical-rl;display:grid;place-items:center;font-size:1.3rem;cursor:pointer;transition:rotate .4s}
+#fuda div:hover{rotate:4deg}
+input{width:100%;font:inherit;padding:10px;background:none;color:#fff;border:0;border-bottom:3px solid #3ef;text-align:center;user-select:text}
+nav span{display:inline-block;margin:16px 10px;text-decoration:underline;cursor:pointer;font-size:.85rem}
+h2{font-size:1.1rem;font-weight:400;margin:28px 0 6px}
+@media(prefers-reduced-motion:reduce){.rainbow,#flags i{animation:none}}
+html,body{height:100%;overflow:hidden}
+#field{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:1;cursor:pointer}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:2;pointer-events:none;font-size:.8rem;text-shadow:0 0 4px #000}
+#mini{font-size:1.2rem;color:#8ff}
+#menu{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:2}
+#menu span{margin:8px}
+.panel{position:fixed;inset:0;z-index:3;background:#0b0620ee;display:none;flex-direction:column;justify-content:center;align-items:center;padding:12px;overflow:auto}
+.panel.open{display:flex}
+#arena{width:min(100%,600px,90vh)}
+.close{cursor:pointer;text-decoration:underline;margin:12px}
+</style>
 </head>
 <body>
-<canvas id="world"></canvas><canvas id="fx"></canvas>
-<div id="hud"><small>2026 → 2027 · NEW YEAR FESTIVAL</small><div id="clock">あと 00日 00:00:00</div><div id="date">2027.01.01 00:00 JST まで</div></div>
-<div id="legend">WASD / 矢印キー<br>スマホ：方向ボタン<br>近くで E / 調べる</div>
-<div id="talk"></div><div id="tip">神社とお寺のお祭り会場を歩いてみよう！</div>
-<div id="joy"><div id="knob"></div></div><button id="action">調べる</button><div id="stats">🪙 <b id="coins">120</b> G<br>📮 スタンプ <b id="stamps">0/5</b><br>🎒 <b id="bagcount">0</b> 個</div><div id="menu"><button data-panel="weather">天気</button><button data-panel="quest">ミッション</button><button data-panel="bag">持ち物</button><button data-panel="map">地図</button><button data-panel="reaction">リアクション</button></div><canvas id="mapmini" width="112" height="84"></canvas><div id="panel"><button id="closePanel">閉じる ✕</button><h2 id="panelTitle">メニュー</h2><div id="panelBody"></div></div>
+<canvas id="field" aria-label="お祭り会場"></canvas>
+<canvas id="fx"></canvas>
+<div id="hud"><div class="rainbow"></div><div id="mini" role="timer"></div><div id="net">オンラインに接続中</div><div>虹の玉 <span id="got">0</span>個　自分を長押しで花火</div></div>
+<nav id="menu"><span id="sound">音を出す</span><span id="music">お囃子を流す</span><span id="test">10秒テスト</span><span id="full">全画面</span></nav>
+<div class="panel" id="pShoot">
+<h2>光斬り　大きい玉を斬ると20秒勝負</h2>
+<canvas class="play" id="arena" width="600" height="400"></canvas>
+<p><span id="score">0</span>点　みんなの最高 <span id="best">0</span>点</p>
+<div class="close">会場に戻る</div>
+</div>
+<div class="panel" id="pLuck">
+<h2>おみくじ札を1枚めくる</h2>
+<div id="fuda"><div>壱</div><div>弐</div><div>参</div></div>
+<h2>来年の抱負（この端末にだけ保存）</h2>
+<input id="goal" maxlength="40">
+<div class="close">会場に戻る</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const target=new Date("2027-01-01T00:00:00+09:00").getTime(),$=id=>document.getElementById(id);
-window.addEventListener("error",e=>{let box=document.getElementById("fatalError");if(!box){box=document.createElement("div");box.id="fatalError";box.style.cssText="position:absolute;z-index:99;left:10px;right:10px;top:50%;transform:translateY(-50%);padding:14px;background:#351b1b;color:#fff;border:2px solid #ff7777;border-radius:8px;font:14px/1.6 system-ui";document.body.appendChild(box)}box.textContent="表示エラー："+(e.message||"不明なエラー")+"（ページを再読み込みしてください）";});
-function updateClock(){let d=target-Date.now();if(d<=0){$("clock").textContent="HAPPY NEW YEAR!";$("date").textContent="2027.01.01 · あけましておめでとう！";return}let days=Math.floor(d/86400000);d%=86400000;let h=Math.floor(d/3600000);d%=3600000;let m=Math.floor(d/60000);let s=Math.floor(d/1000)%60;$("clock").textContent="あと "+String(days).padStart(2,"0")+"日 "+[h,m,s].map(v=>String(v).padStart(2,"0")).join(":")}
-setInterval(updateClock,250);updateClock();
-const canvas=$("world"),c=canvas.getContext("2d"),fx=$("fx"),f=fx.getContext("2d");let W=320,H=180,scale=1;
-function resize(){scale=Math.max(1,Math.floor(Math.min(innerWidth/320,innerHeight/180)));W=Math.ceil(innerWidth/scale);H=Math.ceil(innerHeight/scale);canvas.width=fx.width=W;canvas.height=fx.height=H;c.imageSmoothingEnabled=false;f.imageSmoothingEnabled=false}
-addEventListener("resize",resize);resize();
-const TILE=16,MW=80,MH=60,player={x:640,y:650,dir:"down",step:0},keys={},touch={};let camera={x:0,y:0},messageTimer=0,fireworks=[];
-const blocks=[{x:150,y:110,w:190,h:130},{x:910,y:95,w:220,h:150},{x:445,y:190,w:80,h:60},{x:750,y:195,w:80,h:60},{x:420,y:570,w:70,h:45},{x:520,y:570,w:70,h:45},{x:800,y:570,w:70,h:45},{x:900,y:570,w:70,h:45},{x:250,y:430,w:70,h:45},{x:350,y:430,w:70,h:45},{x:1000,y:430,w:70,h:45}];
-const landmarks=[{x:245,y:265,name:"神社",msg:"朱色の鳥居の向こうに、きらびやかな社殿。初詣の参拝客でにぎわっている。"},{"x":1015,y:260,name:"お寺",msg:"静かな境内に大きな本堂。新年を迎える準備が進んでいる。"},{"x":1110,y:420,name:"除夜の鐘",msg:"大きな鐘楼。年越しには鐘の音が境内に響き渡る。"},{"x":640,y:450,name:"お祭り広場",msg:"提灯が並ぶ広場。ここでみんなとカウントダウン！"},{"x":450,y:635,name:"たこ焼き屋台",msg:"あつあつのたこ焼き！ソースのいい香りがする。"},{"x":550,y:635,name:"焼きそば屋台",msg:"鉄板で焼きそばを作っている。お祭りの定番！"},{"x":830,y:635,name:"甘酒屋台",msg:"あたたかい甘酒。寒い夜にぴったり。"},{"x":930,y:635,name:"お面屋台",msg:"狐やおかめのお面がずらりと並んでいる。"}];
-function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
-function worldRect(x,y,w,h,col){rect(x-camera.x,y-camera.y,w,h,col)}
-function drawGround(){rect(0,0,W,H,"#183c35");let sx=Math.floor(camera.x/16),sy=Math.floor(camera.y/16);for(let y=sy;y<sy+Math.ceil(H/16)+2;y++)for(let x=sx;x<sx+Math.ceil(W/16)+2;x++){let px=x*16-camera.x,py=y*16-camera.y;rect(px,py,16,16,((x*17+y*31)%7===0)?"#20483b":"#1c4238");if((x*13+y*7)%9===0)rect(px+5,py+7,2,2,"#32604a")}
-worldRect(0,380,1280,100,"#80664a");worldRect(590,0,100,960,"#80664a");worldRect(0,395,1280,5,"#a68a64");worldRect(0,460,1280,4,"#594a3c");worldRect(635,0,4,960,"#a68a64");
-for(let x=0;x<1280;x+=32){worldRect(x,420,16,2,"#a68a64")}for(let y=0;y<960;y+=32){worldRect(635,y,2,16,"#a68a64")}
+const $=id=>document.getElementById(id), R=Math.random;
+const t0=new Date(), year=t0.getMonth()===0&&t0.getDate()<=3?t0.getFullYear():t0.getFullYear()+1;
+let target=+new Date(year,0,1), audio=null, last=-1,title='';
+
+
+function tone(f,len,vol=.2,type='sine'){
+  if(!audio)return;
+  const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+  o.connect(g).connect(audio.destination);o.start();o.stop(t+len);
 }
-function tree(x,y){worldRect(x+4,y+11,6,10,"#62452f");worldRect(x,y+4,14,13,"#14533d");worldRect(x+3,y,9,12,"#23734b");worldRect(x+5,y+3,3,3,"#3d9560")}
-function lantern(x,y){worldRect(x+5,y,3,5,"#e7c77b");worldRect(x+2,y+5,9,12,"#e64f36");worldRect(x+4,y+7,5,7,"#ffce72");worldRect(x+5,y+17,3,5,"#513a2d")}
-function building(x,y,w,h,kind){worldRect(x+5,y+h-4,w,h?5:5,"#352b29");worldRect(x,y+8,w,h-8,kind==="temple"?"#8c3934":"#a34a38");worldRect(x-6,y+5,w+12,7,"#302b31");worldRect(x+5,y,w-10,6,"#4d3536");worldRect(x+10,y+15,w-20,5,"#e2c28a");for(let xx=x+14;xx<x+w-10;xx+=24){worldRect(xx,y+20,3,h-25,"#5b332e")}worldRect(x+w/2-10,y+17,20,h-20,"#4a2927");worldRect(x+w/2-7,y+20,14,h-23,"#d8a85f");}
-function stall(x,y,type){worldRect(x,y+10,64,28,"#64432f");worldRect(x-3,y+2,70,10,type);worldRect(x+5,y+13,54,4,"#eacb85");worldRect(x+8,y+20,5,15,"#d4b17b");worldRect(x+51,y+20,5,15,"#d4b17b");worldRect(x+24,y+14,16,5,"#fff0c5")}
-function drawFestival(){building(150,110,190,130,"shrine");worldRect(205,240,80,15,"#bd332d");worldRect(213,255,64,7,"#e4b66c");worldRect(230,225,30,40,"#47312a");worldRect(208,205,75,6,"#d9b16f");worldRect(216,190,60,6,"#d9b16f");worldRect(225,175,42,7,"#b83730");worldRect(237,160,18,30,"#a52f2e");worldRect(215,155,60,7,"#b93a32");worldRect(220,148,50,5,"#e3bb73");
-building(910,95,220,150,"temple");worldRect(950,245,140,12,"#c9a76f");worldRect(970,250,100,6,"#593b30");worldRect(1080,130,55,55,"#684832");worldRect(1087,120,40,10,"#b08a4e");worldRect(1095,110,24,10,"#d0ad65");worldRect(1105,100,4,12,"#e4c47a");
-for(let x=70;x<1220;x+=100){if(x>370&&x<900)continue;tree(x,300);tree(x+35,325)}
-for(let x=410;x<950;x+=100)lantern(x,345);for(let y=270;y<370;y+=55){lantern(570,y);lantern(700,y)}
-stall(420,570,"#c34a35");stall(520,570,"#d4a23d");stall(800,570,"#a94e38");stall(900,570,"#446e9c");stall(250,430,"#bd4936");stall(350,430,"#d3a044");stall(1000,430,"#476e9c");
-worldRect(610,430,60,40,"#a48a62");worldRect(620,438,40,24,"#d6bd8a");worldRect(628,443,24,14,"#5b4535");
+
+// 7セグメントのデジタル時計
+const SEG=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
+const POS={a:[8,0,30,9],b:[37,6,9,40],c:[37,54,9,40],d:[8,91,30,9],e:[0,54,9,40],f:[0,6,9,40],g:[8,45,30,9]};
+let V=[0,0,0,0];
+function clock(g,cx,cy){
+  const n3=String(V[0]).length>2;let x=cx-(n3?262:246);
+  V.forEach((n,i)=>{
+    for(const ch of String(n).padStart(2,'0')){
+      for(const k in POS){const [a,b,w,h]=POS[k];g.fillStyle=SEG[ch].includes(k)?'#8ff':'#ffffff14';g.fillRect(x+a,cy-50+b,w,h)}
+      x+=i===0&&n3?38:54;
+    }
+    if(i<3){g.fillStyle='#f6c';g.fillRect(x,cy-22,9,9);g.fillRect(x,cy+18,9,9);x+=20}
+  });
 }
-function drawNPC(x,y,i){let bob=Math.sin(Date.now()/280+i)*1;worldRect(x-4,y-9+bob,8,8,["#e9b28a","#d7c4a1","#e8c1a0"][i%3]);worldRect(x-5,y-1+bob,10,8,["#c34b46","#3e7194","#d6a33f"][i%3]);worldRect(x-4,y+7+bob,3,4,"#302c39");worldRect(x+2,y+7+bob,3,4,"#302c39")}
-const npcs=Array.from({length:18},(_,i)=>({x:360+Math.random()*570,y:300+Math.random()*340,phase:Math.random()*6,base:360+Math.random()*570}));
-function drawPlayer(){let x=player.x-camera.x,y=player.y-camera.y;let bob=Math.floor(Math.sin(player.step)*1.5);rect(x-5,y-3+bob,10,7,"#20202a");rect(x-4,y-9+bob,8,7,"#f0c49b");rect(x-4,y-10+bob,8,3,"#272334");rect(x-6,y-2+bob,12,8,"#e7e8f0");rect(x-5,y+5+bob,4,5,"#34465f");rect(x+1,y+5+bob,4,5,"#34465f");if(player.dir==="up")rect(x-3,y-9+bob,6,2,"#292334");else{rect(x-3,y-7+bob,2,2,"#292334");rect(x+2,y-7+bob,2,2,"#292334")}}
-function collides(x,y){let r={x:x-5,y:y-5,w:10,h:10};return blocks.some(b=>r.x<b.x+b.w&&r.x+r.w>b.x&&r.y<b.y+b.h&&r.y+r.h>b.y)||x<10||y<10||x>1270||y>950}
-function interact(){let near=landmarks.map(l=>({...l,d:Math.hypot(l.x-player.x,l.y-player.y)})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<65){$("talk").textContent=near.name+"： "+near.msg;$("talk").style.display="block";messageTimer=240}else{$("talk").textContent="近くに調べられる場所がない。";$("talk").style.display="block";messageTimer=100}}
-function draw(){let dx=(keys.ArrowLeft||keys.a||touch.left?-1:0)+(keys.ArrowRight||keys.d||touch.right?1:0),dy=(keys.ArrowUp||keys.w||touch.up?-1:0)+(keys.ArrowDown||keys.s||touch.down?1:0);if(dx||dy){let len=Math.hypot(dx,dy);dx/=len;dy/=len;let nx=player.x+dx*2.2,ny=player.y+dy*2.2;if(!collides(nx,player.y))player.x=nx;if(!collides(player.x,ny))player.y=ny;player.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up");player.step+=.22}
-camera.x=Math.max(0,Math.min(1280-W,player.x-W/2));camera.y=Math.max(0,Math.min(960-H,player.y-H/2));c.clearRect(0,0,W,H);drawGround();drawFestival();npcs.forEach((n,i)=>{let x=n.x+Math.sin(Date.now()/1800+n.phase)*18;drawNPC(x,n.y,i)});drawPlayer();drawMini();if(messageTimer>0){messageTimer--;if(!messageTimer)$("talk").style.display="none"}requestAnimationFrame(draw)}
-addEventListener("keydown",e=>{let k=e.key.toLowerCase();if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k))e.preventDefault();keys[e.key]=true;keys[k]=true;if(k==="e"||k===" "){interact()}});addEventListener("keyup",e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false});
-["up","down","left","right"].forEach(dir=>{let b=$(dir);if(!b)return;b.addEventListener("pointerdown",e=>{e.preventDefault();touch[dir]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>touch[dir]=false))});$("action").addEventListener("pointerdown",e=>{e.preventDefault();interact()});
-function burst(){for(let i=0;i<55;i++){let a=Math.random()*Math.PI*2,s=Math.random()*2.4+0.5;fireworks.push({x:Math.random()*W,y:Math.random()*H*.55,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,h:Math.random()*360})}}
-function fxLoop(){f.clearRect(0,0,W,H);if(Date.now()>=target&&Math.random()<.025)burst();fireworks=fireworks.filter(p=>p.life>0);fireworks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life-=.018;f.globalAlpha=p.life;f.fillStyle="hsl("+p.h+",90%,70%)";f.fillRect(p.x|0,p.y|0,2,2)});f.globalAlpha=1;requestAnimationFrame(fxLoop)}
+function tick(){
+  const now=Date.now(), sec=Math.max(0,Math.ceil((target-now)/1000));
+  if(sec===last)return; last=sec;
+  V=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60];
+  title=sec?`${year}年まで`:`あけましておめでとう ${year}年`;
+  $('mini').textContent=sec?`${title} ${V[0]}日 ${V.slice(1).map(n=>String(n).padStart(2,'0')).join(':')}`:title;
+  if(sec>0&&sec<=10){tone(880,.15);boom(R(),.2,40)}
+  if(!sec)for(let i=0;i<8;i++)setTimeout(()=>boom(R(),R()*.5,120),i*200);
+}
 
-const festival={coins:120,bag:[],stamps:[],quest:{shrine:false,bell:false,food:false},weather:"位置情報を許可すると現在地の天気を取得します。"};
-function stats(){ $("coins").textContent=festival.coins;$("stamps").textContent=festival.stamps.length+"/5";$("bagcount").textContent=festival.bag.length }
-function say(t){$("talk").textContent=t;$("talk").style.display="block";messageTimer=260}
-function stamp(n){if(!festival.stamps.includes(n)){festival.stamps.push(n);stats();say("スタンプ獲得！ "+n+" "+festival.stamps.length+"/5");if(festival.stamps.length===5){festival.coins+=100;stats();say("スタンプラリー達成！ボーナス100G！")}}}
-function interact(){const near=landmarks.map(l=>({...l,d:Math.hypot(l.x-player.x,l.y-player.y)})).sort((a,b)=>a.d-b.d)[0];const npc=npcs.map(n=>({...n,d:Math.hypot(n.x-player.x,n.y-player.y)})).sort((a,b)=>a.d-b.d)[0];if(npc&&npc.d<34&&(!near||npc.d<near.d)){say(["「よいお年を！」","「屋台通りは南側だよ！」","「神社とお寺、両方お参りしてね！」","「除夜の鐘が楽しみだね！」"][npc.id%4]);return}if(!near||near.d>70){say("近くに調べられる場所がないよ。");return}const n=near.name;if(n==="神社"){stamp(n);festival.quest.shrine=true;say("二礼二拍手一礼。新しい一年の願いごとをした！")}else if(n==="お寺"){stamp(n);say("本堂に手を合わせた。静かな空気に心が落ち着く。")}else if(n==="除夜の鐘"){stamp("鐘楼");festival.quest.bell=true;say("ゴーン……！除夜の鐘を鳴らした！")}else if(n==="お祭り広場"){stamp("広場");say("広場は大にぎわい！カウントダウンを待とう。")}else if(["たこ焼き屋台","焼きそば屋台","甘酒屋台","お面屋台"].includes(n)){const d={"たこ焼き屋台":["たこ焼き",35],"焼きそば屋台":["焼きそば",40],"甘酒屋台":["甘酒",25],"お面屋台":["狐のお面",60]}[n];if(festival.coins>=d[1]){festival.coins-=d[1];festival.bag.push(d[0]);if(n.includes("たこ焼き")||n.includes("焼きそば"))festival.quest.food=true;stats();say(d[0]+"を購入！ -"+d[1]+"G")}else say("お金が足りない！必要："+d[1]+"G")}else if(n==="おみくじ"){const a=["大吉！新しい挑戦がうまくいく予感！","中吉！焦らず進めばよい一年に。","吉！小さな幸せを大切に。","末吉！ゆっくり準備を進めよう。"];say("おみくじ："+a[Math.floor(Math.random()*a.length)]);stamp(n)}else{stamp("案内所");say(near.msg||"案内所：北西が神社、北東がお寺、南側が屋台通り！")}}
-function openPanel(which){let title="",html="";if(which==="reaction"){title="みんなのリアクション";html="<p>好きなリアクションを押して、お祭りを盛り上げよう！</p><div id=\"reactionList\"><button data-reaction=\"like\">👍 いいね<b id=\"rc-like\">…</b></button><button data-reaction=\"congrats\">🎉 おめでとう<b id=\"rc-congrats\">…</b></button><button data-reaction=\"hatsumode\">⛩️ 初詣<b id=\"rc-hatsumode\">…</b></button><button data-reaction=\"bell\">🔔 除夜の鐘<b id=\"rc-bell\">…</b></button><button data-reaction=\"fireworks\">✨ 花火<b id=\"rc-fireworks\">…</b></button></div><p id=\"reactionStatus\">接続中…</p>"}else if(which==="weather"){title="現在地の天気";html="<p id='weatherInfo'>"+festival.weather+"</p><p>Open-Meteoの気象データ。位置情報を許可すると取得できます。</p><button id='weatherRetry'>再取得</button>"}else if(which==="quest"){title="ミッション";html=[["神社でお参り",festival.quest.shrine],["除夜の鐘を鳴らす",festival.quest.bell],["屋台で食べ物を買う",festival.quest.food],["スタンプを5個集める",festival.stamps.length>=5]].map(a=>"<div class='item'>"+(a[1]?"✅":"⬜")+" "+a[0]+"</div>").join("")+"<p>スタンプ5個達成で100Gボーナス！</p>"}else if(which==="bag"){title="持ち物";html=festival.bag.length?festival.bag.map(x=>"<div class='item'>🎒 "+x+"</div>").join(""):"<p>持ち物は空っぽ。屋台で買い物しよう！</p>";html+="<p>所持金："+festival.coins+" G</p>"}else{title="会場マップ";html="<p>北西：神社・鳥居<br>北東：お寺・鐘楼<br>中央：お祭り広場<br>南側：屋台通り<br>南西：おみくじ</p>"}$("panelTitle").textContent=title;$("panelBody").innerHTML=html;$("panel").style.display="block";const b=$("weatherRetry");if(b)b.onclick=getWeather;if(which==="reaction"){refreshReactionCounts();document.querySelectorAll("[data-reaction]").forEach(btn=>btn.onclick=()=>sendReaction(btn.dataset.reaction,btn))}}
-$("closePanel").onclick=()=>$("panel").style.display="none";document.querySelectorAll("#menu button").forEach(b=>b.onclick=()=>openPanel(b.dataset.panel));
-function getWeather(){festival.weather="位置情報を確認中…";const old=$("weatherInfo");if(old)old.textContent=festival.weather;if(!navigator.geolocation){festival.weather="位置情報が利用できません。";return}navigator.geolocation.getCurrentPosition(async pos=>{try{const url="https://api.open-meteo.com/v1/forecast?latitude="+pos.coords.latitude+"&longitude="+pos.coords.longitude+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto";const res=await fetch(url);if(!res.ok)throw Error("fetch");const v=(await res.json()).current,n={0:"快晴",1:"おおむね晴れ",2:"一部くもり",3:"くもり",45:"霧",51:"霧雨",53:"霧雨",55:"強い霧雨",61:"弱い雨",63:"雨",65:"強い雨",71:"弱い雪",73:"雪",75:"大雪",80:"にわか雨",81:"雨",82:"強いにわか雨",95:"雷雨",96:"ひょうを伴う雷雨",99:"強い雷雨"};festival.weather="天気："+(n[v.weather_code]||"不明")+"<br>気温："+v.temperature_2m+"℃（体感 "+v.apparent_temperature+"℃）<br>湿度："+v.relative_humidity_2m+"% / 風速："+v.wind_speed_10m+" km/h<br>降水量："+v.precipitation+" mm";const info=$("weatherInfo");if(info)info.innerHTML=festival.weather}catch(err){festival.weather="天気データを取得できませんでした。";const info=$("weatherInfo");if(info)info.textContent=festival.weather}},()=>{festival.weather="位置情報が許可されていません。サイト設定で許可すると取得できます。";const info=$("weatherInfo");if(info)info.textContent=festival.weather},{timeout:10000,maximumAge:600000})}
-function drawMini(){const cv=$("mapmini");if(!cv||!cv.getContext)return;const m=cv.getContext("2d");if(!m)return;m.clearRect(0,0,112,84);m.fillStyle="#1b4938";m.fillRect(0,0,112,84);m.fillStyle="#8b7152";m.fillRect(0,33,112,13);m.fillRect(51,0,10,84);m.fillStyle="#a83d34";m.fillRect(12,9,18,13);m.fillStyle="#76504a";m.fillRect(81,8,20,15);m.fillStyle="#f3d36d";m.fillRect(player.x/1280*112-2,player.y/960*84-2,5,5)}
+// 花火と軌跡
+const fx=$('fx'),F=fx.getContext('2d');let parts=[];
+function size(){fx.width=innerWidth;fx.height=innerHeight}
+addEventListener('resize',size);size();
+function boom(px,py,n=80){
+  if(parts.length>900)return;
+  const base=R()*360;
+  for(let i=0;i<n;i++){const a=R()*6.28,v=(1+R()*4)*(.5+n/160);
+    parts.push({x:px*fx.width,y:py*fx.height,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:base+i*360/n})}
+  tone(120+R()*80,.6,.15,'triangle');
+}
+let hit=0,swing=0,bells=0;
+function pt(c,e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function circle(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function taiko(){hit=1;tone(70,.5,.7)}
+function ring(){swing=1;tone(110,3,.4);tone(277,2,.1)}
+function setBells(n){if(Number.isInteger(n)&&n>bells&&n<=108)bells=n}
 
-const SUPABASE_URL="https://wdkjedibtkpvxssglytz.supabase.co",SUPABASE_KEY="sb_publishable__-hVFbJo39DvdQ7iZ2paVg_IC6YzraP";
-const reactionClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
-const reactionNames=["like","congrats","hatsumode","bell","fireworks"];
-async function refreshReactionCounts(){if(!reactionClient)return;const {data,error}=await reactionClient.from("reactions").select("reaction_name,count");if(error){const st=$("reactionStatus");if(st)st.textContent="リアクションを読み込めません。SQL設定を確認してください。";return}const counts=Object.fromEntries((data||[]).map(x=>[x.reaction_name,Number(x.count)]));reactionNames.forEach(n=>{const el=$("rc-"+n);if(el)el.textContent=(counts[n]||0).toLocaleString()+" 回"})}
-async function sendReaction(name,btn){if(!reactionClient||!reactionNames.includes(name))return;btn.disabled=true;const st=$("reactionStatus");if(st)st.textContent="送信中…";const {error}=await reactionClient.rpc("add_reaction",{reaction_name:name});btn.disabled=false;if(error){if(st)st.textContent="送信できませんでした。少し待って再試行してね。";return}if(st)st.textContent="リアクションを送信したよ！";await refreshReactionCounts()}
-if(reactionClient){refreshReactionCounts();reactionClient.channel("festival-reactions").on("postgres_changes",{event:"*",schema:"public",table:"reactions"},()=>refreshReactionCounts()).subscribe()}
+// 光斬り
+const A=$('arena').getContext('2d');let orbs=[],trail=[],end=0,score=0,best=0,spawn=0;
+function setBest(n){if(Number.isInteger(n)&&n>best&&n<=999){best=n;$('best').textContent=n}}
+function cut(a,b){
+  const dx=b[0]-a[0],dy=b[1]-a[1],len=dx*dx+dy*dy;
+  if(len<25)return;
+  const near=(x,y)=>{const k=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/len));return Math.hypot(x-a[0]-k*dx,y-a[1]-k*dy)};
+  if(!end){if(near(300,200)<60){end=Date.now()+20000;score=0;$('score').textContent=0;tone(660,.3)}return}
+  orbs=orbs.filter(o=>{
+    if(near(o.x,o.y)>o.r+6)return true;
+    score+=o.r<22?3:1;$('score').textContent=score;tone(500+R()*600,.1);
+    const r=$('arena').getBoundingClientRect();
+    boom((r.left+o.x*r.width/600)/innerWidth,(r.top+o.y*r.height/400)/innerHeight,24);return false;
+  });
+}
+let prev=null;
+$('arena').onpointerdown=e=>{prev=pt($('arena'),e)};
+$('arena').onpointermove=e=>{if(!prev)return;const p=pt($('arena'),e);cut(prev,p);trail.push({a:prev,b:p,l:1});prev=p};
+addEventListener('pointerup',()=>prev=null);addEventListener('pointercancel',()=>prev=null);
+function arena(t){
+  A.clearRect(0,0,600,400);
+  if(end){
+    if(Date.now()>end){end=0;orbs=[];setBest(score);send('score',{n:score})}
+    else{
+      if(t>spawn){spawn=t+380;orbs.push({x:80+R()*440,y:420,vx:R()*4-2,vy:-9-R()*3,r:16+R()*22,h:R()*360})}
+      A.fillStyle='#fff';A.font='28px "Dela Gothic One"';A.fillText(Math.ceil((end-Date.now())/1000),20,40);
+    }
+  }else circle(A,300,200,55,`hsl(${t/8},95%,60%)`);
+  for(const o of orbs){o.x+=o.vx;o.y+=o.vy;o.vy+=.17;circle(A,o.x,o.y,o.r,`hsl(${o.h},95%,60%)`);circle(A,o.x-o.r/3,o.y-o.r/3,o.r/4,'#fff8')}
+  orbs=orbs.filter(o=>o.y<450);
+  trail=trail.filter(s=>s.l>0);
+  for(const s of trail){A.strokeStyle=`hsla(${t/3},100%,75%,${s.l})`;A.lineWidth=8*s.l;A.lineCap='round';A.beginPath();A.moveTo(...s.a);A.lineTo(...s.b);A.stroke();s.l-=.08}
+}
 
-getWeather();stats();
-const joyEl=$("joy"),knob=$("knob"),vec={x:0,y:0,active:false};function moveJoy(ev){const r=joyEl.getBoundingClientRect();let dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height/2,max=r.width*.34,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}vec.x=dx/max;vec.y=dy/max;knob.style.transform="translate("+dx+"px,"+dy+"px)";touch.left=vec.x<-.25;touch.right=vec.x>.25;touch.up=vec.y<-.25;touch.down=vec.y>.25}
-joyEl.addEventListener("pointerdown",ev=>{vec.active=true;joyEl.setPointerCapture(ev.pointerId);moveJoy(ev)});joyEl.addEventListener("pointermove",ev=>{if(vec.active)moveJoy(ev)});function stopJoy(){vec.active=false;vec.x=vec.y=0;touch.left=touch.right=touch.up=touch.down=false;knob.style.transform="translate(0,0)"}["pointerup","pointercancel","lostpointercapture"].forEach(ev=>joyEl.addEventListener(ev,stopJoy));
-draw();fxLoop();
+// 会場フィールド（全画面）
+const FC=$('field'),G=FC.getContext('2d'),W=1600,H=1200,CX=800,CY=600;
+let z=1;
+function fit(){FC.width=innerWidth;FC.height=innerHeight;z=Math.max(.6,Math.min(1.2,innerWidth/800))}
+addEventListener('resize',fit);fit();
+const my={x:CX,y:CY+170,h:Math.floor(R()*360)},others=new Map(),keys=new Set(),cam={x:0,y:0};
+const open=id=>{$(id).classList.add('open');goal=null;keys.clear();prev=null};
+document.querySelectorAll('.close').forEach(c=>c.onclick=()=>c.parentNode.classList.remove('open'));
+const spots=[
+  {x:350,y:350,name:'太鼓やぐら',c:'#e44444',run(){taiko();send('taiko')}},
+  {x:1250,y:350,name:'除夜の鐘',c:'#c9a04a',run(){ring();if(bells<108){setBells(bells+1);send('bell',{n:bells})}}},
+  {x:800,y:220,name:'花火台',c:'#55ccff',run(){launch(160)}},
+  {x:350,y:930,name:'光斬り屋台',c:'#55dd77',run(){open('pShoot')}},
+  {x:1250,y:930,name:'おみくじ屋台',c:'#cc66ee',run(){open('pLuck')}}];
+function launch(n){const p={x:.2+R()*.6,y:.12+R()*.35,n};boom(p.x,p.y,n);send('fw',p)}
+const newGem=()=>({x:60+R()*(W-120),y:60+R()*(H-120),h:R()*360});
+const gems=Array.from({length:24},newGem);
+let goal=null,got=0,sent=0,moved=false,press=0;
+const world=e=>{const [x,y]=pt(FC,e);return{x:x/z+cam.x,y:y/z+cam.y}};
+FC.onpointerdown=e=>{
+  FC.setPointerCapture(e.pointerId);const p=world(e);
+  if(Math.hypot(p.x-my.x,p.y-my.y)<45){press=Date.now();goal=null;return}
+  const q=spots.find(q=>Math.hypot(p.x-q.x,p.y-q.y)<70&&Math.hypot(my.x-q.x,my.y-q.y)<70);
+  if(q)q.run();else goal=p;
+};
+FC.onpointermove=e=>{if(goal&&FC.hasPointerCapture(e.pointerId))goal=world(e)};
+FC.onpointerup=()=>{if(press)launch(Math.round(Math.min(200,40+(Date.now()-press)/8)));press=0};
+FC.onpointercancel=()=>{press=0;goal=null};
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')&&e.target.tagName!=='INPUT'&&!document.querySelector('.open')){e.preventDefault();keys.add(e.key);goal=null}});
+addEventListener('keyup',e=>keys.delete(e.key));
+addEventListener('blur',()=>keys.clear());
+function text(s,x,y,size=18,col='#fff'){G.fillStyle=col;G.font=`${size}px "Dela Gothic One"`;G.textAlign='center';G.fillText(s,x,y)}
+function person(o,label){
+  circle(G,o.x,o.y+14,14,'#0006');circle(G,o.x,o.y,16,`hsl(${o.h},85%,58%)`);circle(G,o.x,o.y-18,11,'#ffe0bd');
+  if(label)text(label,o.x,o.y-38,14);
+}
+let lastT=0;
+function field(t){
+  const step=Math.min(50,t-lastT)*.3;lastT=t;
+  let dx=keys.has('ArrowRight')-keys.has('ArrowLeft'),dy=keys.has('ArrowDown')-keys.has('ArrowUp');
+  if(goal){dx=goal.x-my.x;dy=goal.y-my.y;if(Math.hypot(dx,dy)<6){goal=null;dx=dy=0}}
+  const d=Math.hypot(dx,dy);
+  if(d){my.x=Math.max(20,Math.min(W-20,my.x+dx/d*step));my.y=Math.max(30,Math.min(H-20,my.y+dy/d*step));moved=true}
+  if(moved&&t-sent>200){sent=t;moved=false;send('pos',{x:Math.round(my.x),y:Math.round(my.y),h:my.h})}
+  const vw=FC.width/z,vh=FC.height/z,clamp=(v,view,max)=>view>=max?(max-view)/2:Math.max(0,Math.min(max-view,v));
+  cam.x=clamp(my.x-vw/2,vw,W);cam.y=clamp(my.y-vh/2-(my.y>CY?60:0),vh,H);
+  G.setTransform(1,0,0,1,0,0);G.fillStyle='#12081f';G.fillRect(0,0,FC.width,FC.height);
+  G.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);
+  G.fillStyle='#2a1a3f';G.fillRect(0,0,W,H);
+  G.fillStyle='#4a3358';G.fillRect(CX-80,0,160,H);G.fillRect(0,CY-80,W,160);circle(G,CX,CY,330,'#4a3358');
+  for(let x=30;x<W;x+=80)for(const y of [20,H-20])circle(G,x,y,11,`hsl(${x+t/10},95%,60%)`);
+  for(let i=0;i<36;i++){const a=i*Math.PI/18;circle(G,CX+Math.cos(a)*330,CY+Math.sin(a)*330,10,`hsl(${i*10+t/10},95%,60%)`)}
+  // 中心の大型時計
+  G.fillStyle='#8b1e2e';G.fillRect(CX-240,CY+75,24,45);G.fillRect(CX+216,CY+75,24,45);
+  G.fillStyle='#07040f';G.fillRect(CX-285,CY-125,570,210);
+  G.strokeStyle=`hsl(${t/10},100%,60%)`;G.lineWidth=10;G.strokeRect(CX-285,CY-125,570,210);
+  text(title,CX,CY-78,26);G.save();G.shadowColor='#3ef';G.shadowBlur=14;clock(G,CX,CY+5);G.restore();
+  text('日　　　　　時　　　　　分　　　　　秒',CX,CY+72,14);
+  for(const q of spots){
+    const on=Math.hypot(my.x-q.x,my.y-q.y)<70,pulse=q.c==='#e44444'?hit*16:q.c==='#c9a04a'?Math.abs(Math.sin(t/90))*swing*16:0;
+    circle(G,q.x,q.y,(on?78:68)+pulse,q.c+'55');circle(G,q.x,q.y,42+pulse,q.c);
+    text(q.name,q.x,q.y+100);if(q.c==='#c9a04a')text(`${bells} / 108`,q.x,q.y+125);
+    if(on&&!q.on)q.run();q.on=on;
+  }
+  hit*=.9;swing*=.98;
+  gems.forEach((g,i)=>{
+    circle(G,g.x,g.y+Math.sin(t/200+i)*4,9,`hsl(${g.h+t/8},100%,65%)`);
+    if(Math.hypot(my.x-g.x,my.y-g.y)<28){gems[i]=newGem();$('got').textContent=++got;tone(900+got%8*60,.15)}
+  });
+  for(const [id,o] of others){if(!peers.has(id))others.delete(id);else person(o)}
+  person(my,'あなた');
+  if(press){G.strokeStyle=`hsl(${t/3},100%,65%)`;G.lineWidth=6;G.beginPath();G.arc(my.x,my.y,30,0,Math.min(6.28,(Date.now()-press)/200));G.stroke()}
+}
+
+function frame(t){
+  F.clearRect(0,0,fx.width,fx.height);
+  parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l-=.013;F.fillStyle=`hsla(${p.h},100%,65%,${p.l})`;F.fillRect(p.x,p.y,4,4)}
+  field(t);arena(t);requestAnimationFrame(frame);
+}
+
+// おみくじ・抱負・操作
+let drawn=false;
+[...$('fuda').children].forEach(d=>d.onclick=()=>{
+  if(drawn)return;drawn=true;
+  d.textContent=['大吉','中吉','小吉','末吉'][R()*4|0];d.style.background='#ffe27a';boom(.5,.5,60);
+});
+try{$('goal').value=localStorage.getItem('goal')||''}catch{}
+$('goal').oninput=e=>{try{localStorage.setItem('goal',e.target.value)}catch{}};
+function soundOn(){if(!audio)audio=new AudioContext();$('sound').textContent='音を消す'}
+$('sound').onclick=()=>{if(audio){audio.close();audio=null;$('sound').textContent='音を出す'}else soundOn()};
+let song=null,note=0;
+$('music').onclick=e=>{
+  if(song){clearInterval(song);song=null}
+  else{soundOn();const tune=[587,659,784,880,784,659,784,0,880,988,880,784,659,587,659,0];
+    song=setInterval(()=>{const f=tune[note++%16];if(f)tone(f,.22,.12,'triangle');if(note%4===1)tone(75,.3,.4)},230)}
+  e.target.textContent=song?'お囃子を止める':'お囃子を流す';
+};
+$('test').onclick=()=>{target=Date.now()+10000;last=-1};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+// オンライン（文字は送らず、数字だけを送受信）
+const room=(new URLSearchParams(location.search).get('room')||'public').replace(/[^\w-]/g,'').slice(0,30);
+const base=`toshikoshi-cd-v1/${year}/${room}`, me=R().toString(36).slice(2,10), peers=new Map();
+let client=null;
+function send(type,data={}){if(client&&client.connected)client.publish(`${base}/${type}`,JSON.stringify({id:me,...data}))}
+function online(){
+  if(!client||!client.connected){$('net').textContent='オフライン（ひとりでも遊べます）';return}
+  for(const [id,t] of peers)if(Date.now()-t>25000)peers.delete(id);
+  $('net').textContent=`いま ${peers.size+1}人が参加中`;
+}
+function hello(){send('here',{n:bells,x:Math.round(my.x),y:Math.round(my.y),h:my.h});if(best)send('score',{n:best});online()}
+if(window.mqtt){
+  client=mqtt.connect('wss://broker.emqx.io:8084/mqtt');
+  client.on('connect',()=>client.subscribe(base+'/+',hello));
+  client.on('close',online);
+  client.on('message',(topic,msg)=>{
+    let m;try{m=JSON.parse(msg)}catch{return}
+    if(!m||typeof m.id!=='string'||m.id===me)return;
+    const type=topic.split('/').pop(), isNew=!peers.has(m.id);
+    if(peers.size<500)peers.set(m.id,Date.now());
+    if(type==='here'){setBells(m.n);if(isNew)hello()}
+    if(type==='bell'){setBells(m.n);ring()}
+    if(type==='taiko')taiko();
+    if((type==='pos'||type==='here')&&m.x>=0&&m.x<=W&&m.y>=0&&m.y<=H&&m.h>=0&&m.h<=360&&(others.has(m.id)||others.size<60))others.set(m.id,{x:m.x,y:m.y,h:+m.h});
+    if(type==='score')setBest(m.n);
+    if(type==='fw'&&m.x>=0&&m.x<=1&&m.y>=0&&m.y<=1&&m.n>=40&&m.n<=200)boom(m.x,m.y,Math.round(m.n));
+    online();
+  });
+}else {$('net').textContent='オフライン（ひとりでも遊べます）';}
+setInterval(hello,10000);
+setInterval(tick,100);tick();requestAnimationFrame(frame);
 </script>
-</body></html>
+</body>
+</html>
