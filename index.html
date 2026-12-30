@@ -70,7 +70,7 @@ html,body{height:100%;overflow:hidden}
 const $=id=>document.getElementById(id), R=Math.random;
 const t0=new Date(), year=t0.getMonth()===0&&t0.getDate()<=3?t0.getFullYear():t0.getFullYear()+1;
 let target=+new Date(year,0,1), audio=null, last=-1,title='';
-for(let i=0;i<30;i++){const f=document.createElement('i');f.style.background=`hsl(${i*36},95%,58%)`;f.style.animationDelay=-i/8+'s';$('flags').append(f)}
+// 旗の表示領域はこのレイアウトでは使わない
 
 function tone(f,len,vol=.2,type='sine'){
   if(!audio)return;
